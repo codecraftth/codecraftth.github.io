@@ -1,0 +1,59 @@
+name: Deploy CODECRAFT to codecraftth.github.io
+
+# Publishes the CODECRAFT static site at the root domain:
+#   https://codecraftth.github.io/
+#
+# GitHub only serves a user site at the root domain when the repository is
+# named exactly "codecraftth.github.io". The site source lives in the
+# codecraftth/kuroya repository (folder: codecraft/). This workflow checks it
+# out and deploys it here, so there is a single source of truth.
+
+on:
+  push:
+    branches: [main, arena/17a1cae9-github-io]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [deploy-codecraft]
+  schedule:
+    # Re-sync from kuroya every 30 minutes (runs from the default branch only).
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPO: codecraftth/kuroya
+  SOURCE_REF: arena/6187de3a-kuroya
+  SOURCE_DIR: codecraft
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout site source (kuroya)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE_REPO }}
+          ref: ${{ env.SOURCE_REF }}
+          path: source
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: source/${{ env.SOURCE_DIR }}
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
