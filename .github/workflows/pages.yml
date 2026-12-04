@@ -7,6 +7,12 @@ name: Deploy CODECRAFT to codecraftth.github.io
 # named exactly "codecraftth.github.io". The site source lives in the
 # codecraftth/kuroya repository (folder: codecraft/). This workflow checks it
 # out and deploys it here, so there is a single source of truth.
+#
+# kuroya can be PRIVATE (so nobody can clone the source from Git).
+# This repo only holds this workflow + small scripts, no site files.
+# For a private kuroya, add a repository secret named KUROYA_TOKEN here:
+#   fine-grained personal access token, repository access: codecraftth/kuroya
+#   only, permission "Contents: Read-only".
 
 on:
   push:
@@ -50,6 +56,14 @@ jobs:
           repository: ${{ env.SOURCE_REPO }}
           ref: ${{ env.SOURCE_REF }}
           path: source
+          token: ${{ secrets.KUROYA_TOKEN || github.token }}
+          persist-credentials: false
+
+      - name: Remove non-site files
+        run: |
+          cd source/${{ env.SOURCE_DIR }}
+          rm -f HOSTING.md README.md netlify.toml vercel.json wrangler.jsonc _headers
+          rm -rf docs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

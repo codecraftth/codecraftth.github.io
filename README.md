@@ -49,3 +49,18 @@ curl -fsSL https://raw.githubusercontent.com/codecraftth/codecraftth.github.io/m
 
 ไฟล์เว็บทั้งหมดจะถูกคัดลอกเข้า sandbox (ไม่ผูกกับ Git) และเปิดเว็บที่พอร์ต 8000
 ครั้งต่อไปที่เปิด sandbox เว็บจะรันเองจาก `.codesandbox/tasks.json`
+
+## ซ่อนไฟล์ต้นฉบับ (ตั้ง kuroya เป็น Private)
+
+repo นี้ (public) มีแค่ workflow กับสคริปต์เล็ก ๆ ไม่มีไฟล์เว็บอยู่ข้างใน
+ไฟล์เว็บอยู่ใน kuroya ซึ่งตั้งเป็น Private ได้ โดยเว็บที่ https://codecraftth.github.io/ ยังใช้ได้:
+
+1. สร้าง token: GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token
+   - Repository access: **Only select repositories → codecraftth/kuroya**
+   - Permissions: **Contents → Read-only**
+2. ใส่ token ใน repo นี้: Settings → Secrets and variables → Actions → New repository secret
+   - Name: `KUROYA_TOKEN` / Secret: token จากข้อ 1
+3. ตั้ง kuroya เป็น Private: kuroya → Settings → Danger Zone → Change visibility → Private
+
+> ลิงก์ `https://codecraftth.github.io/kuroya/` จะหยุดทำงานเมื่อ kuroya เป็น Private (บัญชีฟรี)
+> สคริปต์ CodeSandbox ต้องตั้ง `GH_TOKEN` ก่อนรันเมื่อ kuroya เป็น Private
