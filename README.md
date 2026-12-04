@@ -37,3 +37,15 @@ CodeSandbox จะทำงานตามไฟล์ `.codesandbox/tasks.json`
 bash scripts/fetch-site.sh
 python3 scripts/serve.py   # เปิด http://localhost:8000/
 ```
+
+### แบบ sandbox ของตัวเอง (ไม่เชื่อมกับ Git)
+
+1. CodeSandbox → **Create** → **Devbox** → เลือก template เปล่า (เช่น *Static* / *HTML + CSS* / *Python*)
+2. เปิด Terminal ใน devbox แล้ววางคำสั่งนี้:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/codecraftth/codecraftth.github.io/main/scripts/codesandbox-standalone.sh | bash
+```
+
+ไฟล์เว็บทั้งหมดจะถูกคัดลอกเข้า sandbox (ไม่ผูกกับ Git) และเปิดเว็บที่พอร์ต 8000
+ครั้งต่อไปที่เปิด sandbox เว็บจะรันเองจาก `.codesandbox/tasks.json`
