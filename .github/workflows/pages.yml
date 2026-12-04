@@ -10,7 +10,12 @@ name: Deploy CODECRAFT to codecraftth.github.io
 
 on:
   push:
-    branches: [main, arena/17a1cae9-github-io]
+    branches: [main]
+    paths-ignore:
+      - '.codesandbox/**'
+      - 'scripts/**'
+      - 'README.md'
+      - '.gitignore'
   workflow_dispatch:
   repository_dispatch:
     types: [deploy-codecraft]
