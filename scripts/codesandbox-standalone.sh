@@ -14,7 +14,10 @@ PORT="${PORT:-8000}"
 
 echo "==> Downloading CODECRAFT site files (~160 MB)..."
 mkdir -p "$DEST"
-curl -fsSL "$SRC" | tar -xz -C "$DEST" --strip-components=2 --wildcards '*/codecraft/*'
+# If kuroya is private, set GH_TOKEN (read-only token for kuroya) first.
+AUTH=()
+[ -n "${GH_TOKEN:-}" ] && AUTH=(-H "Authorization: Bearer ${GH_TOKEN}")
+curl -fsSL "${AUTH[@]}" "$SRC" | tar -xz -C "$DEST" --strip-components=2 --wildcards '*/codecraft/*'
 test -f "$DEST/index.html" || { echo "index.html not found after download" >&2; exit 1; }
 
 echo "==> Writing server + CodeSandbox task..."
