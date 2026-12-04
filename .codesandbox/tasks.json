@@ -1,0 +1,24 @@
+{
+  "$schema": "https://codesandbox.io/schemas/tasks.json",
+  "setupTasks": [
+    {
+      "name": "Download CODECRAFT site from kuroya",
+      "command": "bash scripts/fetch-site.sh"
+    }
+  ],
+  "tasks": {
+    "website": {
+      "name": "CODECRAFT website",
+      "command": "bash scripts/fetch-site.sh && python3 scripts/serve.py",
+      "runAtStart": true,
+      "preview": {
+        "port": 8000,
+        "prLink": "direct"
+      }
+    },
+    "update": {
+      "name": "Update site from kuroya",
+      "command": "bash scripts/fetch-site.sh --update"
+    }
+  }
+}
