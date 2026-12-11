@@ -8,7 +8,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/codecraftth/codecraftth.github.io/main/scripts/codesandbox-standalone.sh | bash
 set -euo pipefail
 
-SRC="https://codeload.github.com/codecraftth/kuroya/tar.gz/refs/heads/arena/6187de3a-kuroya"
+SRC="https://codeload.github.com/codecraftth/kuroya/tar.gz/refs/heads/main"
 DEST="${DEST:-$PWD}"
 PORT="${PORT:-8000}"
 
