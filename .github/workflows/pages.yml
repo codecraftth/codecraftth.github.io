@@ -40,7 +40,7 @@ concurrency:
 
 env:
   SOURCE_REPO: codecraftth/kuroya
-  SOURCE_REF: arena/6187de3a-kuroya
+  SOURCE_REF: main
   SOURCE_DIR: codecraft
 
 jobs:

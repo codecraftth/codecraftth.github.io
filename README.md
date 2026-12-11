@@ -4,7 +4,7 @@
 
 repo นี้ใช้สำหรับเผยแพร่เว็บที่โดเมนหลักเท่านั้น ไฟล์เว็บจริงอยู่ที่
 [`codecraftth/kuroya`](https://github.com/codecraftth/kuroya) ในโฟลเดอร์ `codecraft/`
-(branch `arena/6187de3a-kuroya`)
+(branch `main`)
 
 ## การ deploy
 

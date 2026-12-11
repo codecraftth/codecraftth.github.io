@@ -9,7 +9,7 @@ if [ -n "${GH_TOKEN:-}" ]; then
 else
   REPO="${SOURCE_REPO:-https://github.com/codecraftth/kuroya.git}"
 fi
-REF="${SOURCE_REF:-arena/6187de3a-kuroya}"
+REF="${SOURCE_REF:-main}"
 DEST=".site"
 
 cd "$(dirname "$0")/.."
